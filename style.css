@@ -1,0 +1,64 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  background: #2340c8;
+  color: #fff;
+  text-align: center;
+}
+
+main { width: 100%; max-width: 440px; }
+
+h1 { font-size: clamp(1.7rem, 7vw, 2.4rem); margin-bottom: 20px; }
+
+.score { display: flex; justify-content: space-between; }
+.score strong { display: block; font-size: 2.5rem; color: #ffd23f; }
+
+.arena {
+  display: flex;
+  justify-content: space-between;
+  font-size: 5.5rem;
+  margin: 20px 0;
+}
+.arena span { display: inline-block; }
+#youHand { rotate: 90deg; }
+#cpuHand { rotate: 90deg; scale: 1 -1; }
+
+.arena.shake span { animation: shake 0.2s ease-in-out 3; }
+@keyframes shake { 50% { translate: 0 -24px; } }
+
+#result { min-height: 2rem; font-size: 1.3rem; margin-bottom: 20px; }
+
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+button:disabled { cursor: wait; opacity: 0.6; }
+
+.choices button {
+  background: #fff;
+  color: #14226b;
+  border: 0;
+  border-radius: 16px;
+  padding: 14px 4px;
+  font-weight: bold;
+  box-shadow: 0 6px 0 #ffd23f;
+}
+.choices button span { display: block; font-size: 2.5rem; }
+.choices button:active { translate: 0 4px; box-shadow: 0 2px 0 #ffd23f; }
+
+#reset {
+  margin-top: 28px;
+  background: none;
+  border: 0;
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arena.shake span { animation: none; }
+}
